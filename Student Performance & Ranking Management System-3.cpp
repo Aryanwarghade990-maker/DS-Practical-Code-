@@ -1,0 +1,39 @@
+2. Problem Statement
+Write a C++ program to store the marks of 5 students in an array and arrange the marks in descending order to display
+the students from highest marks to lowest marks. 
+
+  3. Theory 
+  Uses arrays to store student roll numbers and marks. Linear search checks a roll number, bubble
+  sort arranges marks in descending order, and the menu program stores and retrieves student records. 
+
+  4.code 
+#include <iostream>
+using namespace std;
+int main()
+{
+int marks[5];
+cout << "Enter marks of 5 students:\n";
+for (int i = 0; i < 5; i++)
+{
+cin >> marks[i];
+}
+// Sorting in descending order
+for (int i = 0; i < 4; i++)
+{
+for (int j = 0; j < 4 - i; j++)
+{
+if (marks[j] < marks[j + 1])
+{
+int temp = marks[j];
+marks[j] = marks[j + 1];
+marks[j + 1] = temp;
+}
+}
+}
+cout << "\nStudent Ranking based on Marks:\n";
+for (int i = 0; i < 5; i++)
+{
+cout << marks[i] << endl;
+}
+return 0;
+}
